@@ -14,27 +14,31 @@
 
 html, body {
     width: 100%;
-    min-height: 100%;
+    height: 100%;
+    min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    overflow: hidden;
+    overflow: hidden !important;
+    position: fixed;
 }
 
-/* ซ่อน Scrollbar */
+/* ซ่อน Scrollbar ทั้งหมด */
 ::-webkit-scrollbar {
-    display: none;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
 
 html {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+    overflow: hidden !important;
 }
 
-.canva-container {
-    position: relative;
+body {
+    overflow: hidden !important;
+    position: fixed;
     width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    animation: fadeInScale 0.8s ease-out;
+    height: 100%;
 }
 
 /* Animation เข้าหน้า */
@@ -49,16 +53,6 @@ html {
     }
 }
 
-.canva-container iframe {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    border: none;
-    animation: slideUp 0.8s ease-out;
-}
-
 @keyframes slideUp {
     from {
         opacity: 0;
@@ -70,22 +64,6 @@ html {
     }
 }
 
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 15px 20px;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    animation: slideDown 0.6s ease-out;
-    backdrop-filter: blur(10px);
-}
-
 @keyframes slideDown {
     from {
         opacity: 0;
@@ -95,6 +73,53 @@ html {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.canva-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden !important;
+    animation: fadeInScale 0.8s ease-out;
+}
+
+.canva-container iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: none;
+    animation: slideUp 0.8s ease-out;
+    overflow: hidden;
+    display: block;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px 20px;
+    z-index: 2000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideDown 0.6s ease-out;
+    backdrop-filter: blur(10px);
 }
 
 .navbar a {
@@ -115,15 +140,6 @@ html {
     font-weight: bold;
     animation: pulse 2s ease-in-out infinite;
 }
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.8;
-    }
-}
 </style>
 </head>
 
@@ -132,8 +148,7 @@ html {
 <div class="navbar">
     <div class="logo">🎓 StudyWith</div>
     <div>
-        <a href="https://github.com/mumuuwu89-tech/studywith" target="_blank">GitHub</a>
-        <a href="#architecture">สถาปัตยกรรม</a>
+        <a href="https://github.com/mumuuwu89-tech/studywithmy-websitequstory" target="_blank">GitHub</a>
     </div>
 </div>
 
@@ -142,9 +157,31 @@ html {
         loading="lazy"
         src="https://www.canva.com/design/DAHOUiyltGw/SCoTFSQ_MzOb3MwI8zQ3Sg/view?embed"
         allowfullscreen
-        allow="fullscreen">
+        allow="fullscreen"
+        style="overflow: hidden;">
     </iframe>
 </div>
+
+<script>
+// บล็อก Scroll ทั้งหมด
+document.addEventListener('wheel', (e) => {
+    e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+        e.preventDefault();
+    }
+});
+
+// ป้องกัน scroll bar แนวนอน
+document.body.style.overflow = 'hidden';
+document.documentElement.style.overflow = 'hidden';
+</script>
 
 </body>
 </html>
